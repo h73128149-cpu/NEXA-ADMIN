@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080b14">
+<title>NEXA | Control Center</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#080b14;--panel:#101625;--panel2:#141e30;--line:#243149;--text:#edf4ff;--muted:#91a0b9;--cyan:#68e5f2;--blue:#718bff;--purple:#b18aff;--green:#4fe0ad;--red:#ff6e86;--amber:#ffc66d;--r:18px}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 75% -10%,#1a2a4c 0,transparent 38%),radial-gradient(ellipse at 0% 60%,#17102d 0,transparent 35%),var(--bg);color:var(--text);font-family:Vazirmatn,sans-serif;min-height:100vh}
+button,input,select,textarea{font:inherit}button{cursor:pointer}.shell{display:none;min-height:100vh;grid-template-columns:260px 1fr}.side{position:sticky;top:0;height:100vh;padding:24px 16px;border-left:1px solid var(--line);background:#0b101cdd;backdrop-filter:blur(20px);display:flex;flex-direction:column;gap:22px}
+.logo{display:flex;align-items:center;gap:12px;padding:4px 10px 22px;border-bottom:1px solid var(--line)}.mark{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;font:700 23px "Space Grotesk";color:#06121b;background:linear-gradient(135deg,var(--cyan),var(--blue) 65%,var(--purple));box-shadow:0 8px 28px #68e5f233}.logo strong{font:700 21px "Space Grotesk";letter-spacing:2px}.logo small{display:block;color:var(--muted);font-size:10px;letter-spacing:2px}
+.nav-label{color:#667792;font-size:10px;font-weight:800;letter-spacing:1.6px;padding:0 12px}.nav{display:grid;gap:6px}.nav button{width:100%;text-align:right;background:transparent;border:1px solid transparent;color:#aab8cf;padding:12px 14px;border-radius:12px;display:flex;align-items:center;gap:12px;font-size:13px;transition:.2s}.nav button:hover{background:#ffffff08;color:white}.nav button.active{background:linear-gradient(100deg,#68e5f21a,#718bff18);border-color:#68e5f233;color:#eafaff;box-shadow:inset -2px 0 var(--cyan)}.ni{width:22px;text-align:center;font-size:17px}.side-foot{margin-top:auto;border:1px solid var(--line);border-radius:14px;padding:13px;color:var(--muted);font-size:11px;line-height:1.9}.online-dot{display:inline-block;width:7px;height:7px;background:var(--green);border-radius:50%;box-shadow:0 0 12px var(--green);margin-left:7px}
+.main{min-width:0;padding:26px clamp(16px,3vw,42px) 50px}.top{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:26px}.eyebrow{font-size:10px;color:var(--cyan);letter-spacing:2px;font-weight:800}.title{font-size:25px;font-weight:800;margin:3px 0}.muted{color:var(--muted)}.top-actions{display:flex;gap:9px;align-items:center}.chip{border:1px solid var(--line);background:#101827;padding:9px 13px;border-radius:999px;color:#b8c6dc;font-size:11px}
+.page{display:none;animation:fade .25s ease}.page.show{display:block}@keyframes fade{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
+.grid{display:grid;gap:15px}.stats{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:16px}.card{background:linear-gradient(145deg,#141e30e8,#0e1523f2);border:1px solid var(--line);border-radius:var(--r);padding:20px;box-shadow:0 14px 40px #0002;min-width:0}.stat{position:relative;overflow:hidden}.stat:after{content:"";position:absolute;width:110px;height:110px;border-radius:50%;background:var(--glow,#68e5f2);opacity:.08;filter:blur(20px);left:-30px;top:-35px}.stat-head{display:flex;align-items:center;justify-content:space-between;color:var(--muted);font-size:12px}.stat-icon{width:35px;height:35px;border-radius:11px;display:grid;place-items:center;background:#ffffff0b;color:var(--cyan);font-size:17px}.stat-value{font:700 30px "Space Grotesk";margin:14px 0 3px;direction:ltr;text-align:right}.stat-note{font-size:10px;color:#71819b}
+.two{grid-template-columns:1.2fr .8fr}.three{grid-template-columns:repeat(3,minmax(0,1fr))}.section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:2px 0 15px}.section-head h2,.card h2{font-size:15px;margin:0 0 5px}.section-head p,.card .desc{font-size:11px;color:var(--muted);margin:0;line-height:1.9}
+.btn{border:1px solid var(--line);background:#ffffff08;color:#dce8fa;padding:10px 14px;border-radius:11px;font-size:12px;transition:.2s}.btn:hover{border-color:#68e5f288;transform:translateY(-1px)}.btn.primary{border:0;color:#06131b;font-weight:800;background:linear-gradient(110deg,var(--cyan),#8295ff)}.btn.danger{color:#ff9aaa;border-color:#ff6e8644;background:#ff6e8610}.btn.good{color:var(--green);border-color:#4fe0ad44}.btn.small{padding:6px 10px;font-size:10px}.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.field{display:grid;gap:7px;color:#aebbd0;font-size:11px}.field input,.field select,.field textarea,.search{width:100%;min-width:0;background:#0a111e;border:1px solid #293852;color:var(--text);padding:11px 12px;border-radius:11px;outline:none;font-size:12px}.field textarea{min-height:100px;resize:vertical}.field input:focus,.field select:focus,.field textarea:focus,.search:focus{border-color:#68e5f2aa;box-shadow:0 0 0 3px #68e5f215}.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.fields.three{grid-template-columns:repeat(3,minmax(0,1fr))}.toggle{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 14px;border:1px solid var(--line);border-radius:13px;background:#ffffff04}.toggle strong{display:block;font-size:12px}.toggle small{display:block;color:var(--muted);font-size:10px;margin-top:3px}.switch{appearance:none;width:42px;height:24px;border-radius:99px;background:#35445d;position:relative;cursor:pointer;flex:none;transition:.2s}.switch:before{content:"";position:absolute;width:18px;height:18px;border-radius:50%;background:white;top:3px;right:3px;transition:.2s}.switch:checked{background:#36bd9a}.switch:checked:before{right:21px}
+.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:13px;margin-top:14px}table{width:100%;border-collapse:collapse;min-width:600px;font-size:11px}th,td{text-align:right;padding:13px 14px;border-bottom:1px solid #24314988;white-space:nowrap}th{color:#8090aa;background:#0a111c;font-weight:700}td{color:#cbd7e9}tr:last-child td{border-bottom:0}.status{display:inline-flex;padding:4px 9px;border-radius:99px;font-size:10px}.status.on{color:var(--green);background:#4fe0ad14}.status.off{color:var(--red);background:#ff6e8614}.actions{display:flex;gap:6px}
+.barline{height:8px;background:#ffffff0b;border-radius:99px;overflow:hidden;margin:12px 0}.barline i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--blue),var(--purple));border-radius:99px;transition:width .5s}
+.note{border:1px solid #718bff33;background:#718bff0c;color:#aebde0;padding:13px 15px;border-radius:12px;font-size:11px;line-height:1.9;margin-top:15px}.warning{border-color:#ffc66d44;background:#ffc66d0c;color:#e8c994}.danger-note{border-color:#ff6e8644;background:#ff6e860c;color:#ffb0bd}
+.empty{text-align:center;color:#71819b;padding:25px}.login-wrap{min-height:100vh;display:grid;place-items:center;padding:20px}.login{width:min(440px,100%);background:linear-gradient(145deg,#17233a,#0d1422);border:1px solid #34445f;border-radius:24px;padding:32px;box-shadow:0 30px 100px #0008}.login .logo{border:0;padding:0 0 25px}.login h1{font-size:22px;margin:22px 0 5px}.login p{color:var(--muted);font-size:12px;line-height:1.9;margin:0 0 20px}.login .field{margin-bottom:13px}.loginmsg{color:var(--red);font-size:11px;min-height:22px;margin-top:10px}
+.toast{position:fixed;bottom:22px;left:22px;z-index:50;padding:13px 18px;border:1px solid #3b506b;background:#121d2d;border-radius:13px;box-shadow:0 15px 40px #0008;font-size:12px;opacity:0;transform:translateY(15px);pointer-events:none;transition:.25s;max-width:min(420px,calc(100vw - 40px))}.toast.show{opacity:1;transform:none}.toast.err{border-color:#ff6e8677;color:#ffb2bf}.toast.ok{border-color:#4fe0ad66;color:#a8f3d7}
+.modal{position:fixed;inset:0;background:#03060bd9;backdrop-filter:blur(8px);display:none;place-items:center;z-index:40;padding:18px}.modal.show{display:grid}.modal-box{width:min(520px,100%);background:#121c2c;border:1px solid #34445f;border-radius:20px;padding:22px}.modal-actions{display:flex;gap:8px;justify-content:flex-start;margin-top:18px}
+@media(max-width:1100px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.two{grid-template-columns:1fr}}
+@media(max-width:760px){.shell{grid-template-columns:1fr}.side{height:auto;position:relative;padding:13px;border-left:0;border-bottom:1px solid var(--line);gap:10px}.logo{padding:0 6px 12px}.nav{display:flex;overflow:auto;gap:5px}.nav-label,.side-foot{display:none}.nav button{width:auto;white-space:nowrap;padding:9px 12px}.main{padding:18px 13px 35px}.top{align-items:flex-start}.title{font-size:20px}.three,.fields.three{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){.stats{gap:9px}.card{padding:15px}.stat-value{font-size:24px}.fields,.fields.three{grid-template-columns:1fr}.top-actions .chip{display:none}.section-head{align-items:flex-start;flex-direction:column}.three{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="login-wrap" id="loginWrap"><div class="login">
+ <div class="logo"><div class="mark">N</div><div><strong>NEXA</strong><small>CONTROL CENTER</small></div></div>
+ <h1>ورود به مرکز فرماندهی</h1><p>برای مدیریت سرورها، تنظیمات اپلیکیشن و پیام‌های کاربران، کلید مدیر را وارد کنید.</p>
+ <label class="field">کلید دسترسی مدیر<input id="adminKey" type="password" autocomplete="current-password" placeholder="Admin access key"></label>
+ <button class="btn primary" style="width:100%;margin-top:5px" onclick="login()">ورود امن به پنل</button><div class="loginmsg" id="loginMsg"></div>
+ <div class="note">کلید مدیر فقط در همین نشست مرورگر استفاده می‌شود و در این صفحه ذخیره دائمی نمی‌شود.</div>
+</div></div>
+<div class="shell" id="shell">
+<aside class="side">
+ <div class="logo"><div class="mark">N</div><div><strong>NEXA</strong><small>CONTROL CENTER</small></div></div>
+ <div class="nav-label">WORKSPACE</div>
+ <nav class="nav">
+  <button class="active" data-page="dashboard" onclick="go('dashboard',this)"><span class="ni">◈</span> نمای کلی</button>
+  <button data-page="subscriptions" onclick="go('subscriptions',this)"><span class="ni">⌁</span> مدیریت اشتراک‌ها</button>
+  <button data-page="notifications" onclick="go('notifications',this)"><span class="ni">◉</span> پیام همگانی</button>
+  <button data-page="settings" onclick="go('settings',this)"><span class="ni">⚙</span> تنظیمات اپ</button>
+  <button data-page="integrations" onclick="go('integrations',this)"><span class="ni">⌘</span> اتصال‌ها و انتشار</button>
+  <button data-page="security" onclick="go('security',this)"><span class="ni">⬡</span> امنیت و وضعیت</button>
+ </nav>
+ <div class="side-foot"><span class="online-dot"></span><b>پنل آماده به کار</b><br>API: <span id="apiState">در حال بررسی</span><br><span id="lastRefresh">آخرین بروزرسانی: —</span></div>
+</aside>
+<main class="main">
+ <header class="top"><div><div class="eyebrow">NEXA / ADMINISTRATOR</div><div class="title" id="pageTitle">نمای کلی سیستم</div><div class="muted" style="font-size:11px">مرکز مدیریت و نظارت بر سرویس NEXA VPN</div></div><div class="top-actions"><span class="chip" id="clock">—</span><button class="btn" onclick="refreshAll()">↻ بروزرسانی</button><button class="btn" onclick="logout()">خروج</button></div></header>
+
+ <section class="page show" id="dashboard">
+  <div class="grid stats">
+   <div class="card stat" style="--glow:var(--cyan)"><div class="stat-head">کل اشتراک‌ها <span class="stat-icon">⌁</span></div><div class="stat-value" id="totalSubs">—</div><div class="stat-note">تمام منابع ثبت‌شده</div></div>
+   <div class="card stat" style="--glow:var(--green)"><div class="stat-head">اشتراک فعال <span class="stat-icon">✓</span></div><div class="stat-value" id="activeSubs">—</div><div class="stat-note">قابل دریافت توسط اپ</div></div>
+   <div class="card stat" style="--glow:var(--blue)"><div class="stat-head">نصب‌های ثبت‌شده <span class="stat-icon">▣</span></div><div class="stat-value" id="installs">—</div><div class="stat-note">دستگاه‌هایی که به API گزارش داده‌اند</div></div>
+   <div class="card stat" style="--glow:var(--purple)"><div class="stat-head">دانلود APK در GitHub <span class="stat-icon">↓</span></div><div class="stat-value" id="ghDownloads">—</div><div class="stat-note">شامل دانلود نسخه‌های جدید و آپدیت‌ها</div></div>
+  </div>
+  <div class="grid two">
+   <div class="card"><div class="section-head"><div><h2>وضعیت شاخص‌ها</h2><p>آمار دریافتی از API و GitHub</p></div><span class="status on">LIVE DATA</span></div>
+    <div style="display:grid;gap:14px;margin-top:18px">
+     <div><div class="stat-head"><span>دانلود کلی سایت</span><b id="siteDownloads">—</b></div><div class="barline"><i id="siteBar"></i></div></div>
+     <div><div class="stat-head"><span>اشتراک غیرفعال</span><b id="inactiveSubs">—</b></div><div class="barline"><i id="inactiveBar"></i></div></div>
+     <div><div class="stat-head"><span>دانلود APK بر اساس GitHub</span><b id="ghSmall">—</b></div><div class="barline"><i id="ghBar"></i></div></div>
+    </div>
+    <div class="note warning">دانلود APK معادل نصب موفق نیست. برای شمارش قطعی نصب، اپ باید بعد از نصب/اولین اجرا به API گزارش دهد.</div>
+   </div>
+   <div class="card"><div class="section-head"><div><h2>میانبرهای مدیریتی</h2><p>دسترسی سریع به عملیات اصلی</p></div></div>
+    <div class="grid" style="gap:9px;margin-top:16px">
+     <button class="btn" onclick="go('subscriptions')">＋ افزودن یا ویرایش اشتراک</button>
+     <button class="btn" onclick="go('notifications')">◉ ارسال اعلان به کاربران</button>
+     <button class="btn" onclick="go('settings')">⚙ تغییر رفتار برنامه</button>
+     <button class="btn" onclick="go('integrations')">↗ بررسی GitHub و Firebase</button>
+    </div>
+    <div class="note">اطلاعات داشبورد با API واقعی فعلی پروژه خوانده می‌شود؛ گزینه‌های خارج از API به‌عنوان قابلیت پیاده‌سازی‌نشده معرفی شده‌اند.</div>
+   </div>
+  </div>
+  <div class="card" style="margin-top:15px"><div class="section-head"><div><h2>نصب‌های ثبت‌شده بر اساس نسخه</h2><p>تفکیک گزارش‌های ارسالی از اپلیکیشن</p></div></div><div class="table-wrap"><table><thead><tr><th>نسخه</th><th>تعداد دستگاه</th><th>سهم از نصب‌ها</th></tr></thead><tbody id="versionRows"><tr><td colspan="3" class="empty">در انتظار داده</td></tr></tbody></table></div></div>
+ </section>
+
+ <section class="page" id="subscriptions">
+  <div class="card"><div class="section-head"><div><h2 id="subFormTitle">افزودن منبع اشتراک</h2><p>لینک‌های اشتراک VLESS / VMess / Trojan را مدیریت کنید.</p></div><span class="status on">SUBSCRIPTION MANAGER</span></div>
+   <div class="fields"><label class="field">عنوان نمایشی<input id="subLabel" maxlength="80" placeholder="مثلاً Main servers"></label><label class="field">آدرس اشتراک<input id="subUrl" type="url" placeholder="https://example.com/subscription"></label></div>
+   <div style="display:flex;gap:9px;margin-top:14px"><button class="btn primary" id="subSave" onclick="saveSub()">＋ ثبت اشتراک</button><button class="btn" id="subCancel" style="display:none" onclick="cancelEdit()">لغو ویرایش</button></div>
+   <div class="note">آدرس کامل اشتراک در پاسخ API فهرست نمایش داده نمی‌شود؛ برای ویرایش یک مورد، لینک باید دوباره وارد شود. از قرار دادن لینک‌های محرمانه در تصاویر یا گزارش‌ها خودداری کنید.</div>
+  </div>
+  <div class="card" style="margin-top:15px"><div class="section-head"><div><h2>فهرست منابع</h2><p>فعال‌سازی، غیرفعال‌سازی، ویرایش و حذف</p></div><input class="search" id="subSearch" style="max-width:230px" placeholder="جست‌وجو در عنوان…" oninput="renderSubs()"></div>
+   <div class="table-wrap"><table><thead><tr><th>شناسه</th><th>عنوان</th><th>وضعیت</th><th>تاریخ ثبت</th><th>عملیات</th></tr></thead><tbody id="subRows"><tr><td colspan="5" class="empty">در حال دریافت…</td></tr></tbody></table></div>
+  </div>
+ </section>
+
+ <section class="page" id="notifications">
+  <div class="grid two">
+   <div class="card"><div class="section-head"><div><h2>مرکز ارسال اعلان</h2><p>ارسال پیام پوش به موضوع کاربران NEXA</p></div><span class="status on">FCM</span></div>
+    <label class="field">عنوان پیام<input id="noticeTitle" maxlength="100" placeholder="NEXA service update"></label>
+    <label class="field" style="margin-top:13px">متن اعلان<textarea id="noticeBody" maxlength="500" placeholder="متن پیام خود را وارد کنید…"></textarea></label>
+    <div class="stat-head" style="margin-top:8px"><span>موضوع مقصد</span><b dir="ltr">nexa_all_users</b></div>
+    <button class="btn primary" style="margin-top:16px" onclick="sendNotice()">ارسال اعلان همگانی</button>
+    <div class="note warning">ارسال واقعی به تنظیم Firebase Admin روی سرور و عضویت اپ‌ها در Topic با نام nexa_all_users نیاز دارد. قبل از ارسال عمومی، با نسخه آزمایشی تست کنید.</div>
+   </div>
+   <div class="card"><h2>راهنمای اعلان‌رسانی</h2><p class="desc">این بخش از API موجود استفاده می‌کند و اعلان را برای Topic ثابت ارسال می‌کند.</p>
+    <div class="note">۱. Firebase Admin SDK و فایل Service Account را فقط روی سرور تنظیم کنید.</div>
+    <div class="note">۲. اپلیکیشن باید Firebase Messaging را فعال کرده و عضو nexa_all_users شده باشد.</div>
+    <div class="note danger-note">هرگز فایل Service Account، کلید خصوصی یا توکن‌های کاربران را در HTML، APK یا مخزن عمومی قرار ندهید.</div>
+   </div>
+  </div>
+ </section>
+
+ <section class="page" id="settings">
+  <div class="card"><div class="section-head"><div><h2>رفتار و تجربه اتصال</h2><p>تنظیماتی که API فعلی ذخیره می‌کند</p></div><span class="status on">REMOTE CONFIG</span></div>
+   <div class="grid two">
+    <label class="toggle"><span><strong>انتخاب خودکار سرور</strong><small>فعال‌سازی گزینه انتخاب خودکار در پیکربندی اپ</small></span><input class="switch" type="checkbox" id="auto_select"></label>
+    <label class="toggle"><span><strong>اتصال مجدد خودکار</strong><small>سیاست تلاش مجدد پس از قطع اتصال</small></span><input class="switch" type="checkbox" id="auto_reconnect"></label>
+    <label class="toggle"><span><strong>حالت تعمیر و نگهداری</strong><small>وضعیت maintenance در bootstrap API</small></span><input class="switch" type="checkbox" id="maintenance_mode"></label>
+   </div>
+  </div>
+  <div class="card" style="margin-top:15px"><div class="section-head"><div><h2>شبکه و پایداری</h2><p>مقادیر ذخیره‌شده برای پیکربندی مرکزی</p></div></div>
+   <div class="fields three">
+    <label class="field">DNS پیش‌فرض<select id="dns_mode"><option value="system">System DNS</option><option value="cloudflare">Cloudflare · 1.1.1.1</option><option value="google">Google · 8.8.8.8</option></select></label>
+    <label class="field">فاصله بررسی سلامت (ثانیه)<input id="health_check_interval" type="number" min="15" max="3600"></label>
+    <label class="field">حداکثر تلاش مجدد<input id="max_retries" type="number" min="0" max="20"></label>
+    <label class="field" style="grid-column:1/-1">لینک پشتیبانی<input id="support_url" type="url" maxlength="300" placeholder="https://support.example.com"></label>
+   </div>
+   <button class="btn primary" style="margin-top:17px" onclick="saveSettings()">ذخیره تنظیمات مرکزی</button>
+   <div class="note warning">محدودیت مهم: API فعلی این مقادیر را ذخیره می‌کند و maintenance را در /v1/bootstrap برمی‌گرداند؛ اما تا وقتی کد اندروید این فیلدها را دریافت و اعمال نکند، تغییر DNS، reconnect یا انتخاب سرور در دستگاه‌ها به‌صورت جادویی اجرا نمی‌شود.</div>
+  </div>
+  <div class="card" style="margin-top:15px"><h2>گزینه‌های پیشرفته (نیازمند توسعه API و اپ)</h2><p class="desc">این گزینه‌ها عمداً غیرفعال‌اند تا پنل قابلیت غیرواقعی یا تنظیمات بدون اثر نشان ندهد.</p>
+   <div class="grid three" style="margin-top:14px">
+    <label class="toggle"><span><strong>اجبار نسخه حداقل</strong><small>نیازمند endpoint نسخه</small></span><input class="switch" type="checkbox" disabled></label>
+    <label class="toggle"><span><strong>سقف دستگاه هر حساب</strong><small>نیازمند احراز هویت کاربر</small></span><input class="switch" type="checkbox" disabled></label>
+    <label class="toggle"><span><strong>محدودیت سرعت / حجم</strong><small>نیازمند سیستم مصرف</small></span><input class="switch" type="checkbox" disabled></label>
+    <label class="toggle"><span><strong>زمان‌بندی تعمیرات</strong><small>نیازمند زمان‌بند سمت سرور</small></span><input class="switch" type="checkbox" disabled></label>
+    <label class="toggle"><span><strong>محدودیت جغرافیایی</strong><small>نیازمند منطق شبکه و سرور</small></span><input class="switch" type="checkbox" disabled></label>
+    <label class="toggle"><span><strong>قوانین دسترسی کاربران</strong><small>نیازمند حساب و نقش کاربری</small></span><input class="switch" type="checkbox" disabled></label>
+   </div>
+  </div>
+ </section>
+
+ <section class="page" id="integrations">
+  <div class="grid two">
+   <div class="card"><div class="section-head"><div><h2>GitHub Releases</h2><p>مخزن رسمی و نسخه منتشرشده</p></div><span class="status on">PUBLIC REPO</span></div>
+    <div class="stat-head"><span>آخرین نسخه</span><b id="ghVersion">—</b></div><div class="stat-head" style="margin-top:12px"><span>تاریخ انتشار</span><b id="ghDate">—</b></div>
+    <div class="stat-head" style="margin-top:12px"><span>فایل APK</span><b id="ghAsset">—</b></div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:18px"><a class="btn primary" href="https://github.com/h73128149-cpu/nexa-vpn/releases" target="_blank" rel="noopener">مدیریت Releaseها ↗</a><a class="btn" href="https://github.com/h73128149-cpu/nexa-vpn" target="_blank" rel="noopener">مخزن ↗</a></div>
+   </div>
+   <div class="card"><div class="section-head"><div><h2>Firebase</h2><p>زیرساخت اعلان و پروژه</p></div><span class="status on">CONSOLE</span></div>
+    <div class="stat-head"><span>Project ID</span><b dir="ltr">nexa-vpn-e02b</b></div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:18px"><a class="btn primary" href="https://console.firebase.google.com/project/nexa-vpn-e02b/overview" target="_blank" rel="noopener">Firebase Console ↗</a><a class="btn" href="https://console.firebase.google.com/project/nexa-vpn-e02b/messaging" target="_blank" rel="noopener">Messaging ↗</a></div>
+    <div class="note warning">وضعیت اتصال Firebase از روی وجود فایل تنظیمات کلاینت قابل تأیید نیست؛ ارسال پیام واقعی با API سمت سرور تست می‌شود.</div>
+   </div>
+  </div>
+  <div class="card" style="margin-top:15px"><h2>سیاست به‌روزرسانی</h2><p class="desc">نسخه اجباری در کلاینت فعلی از GitHub Releases بررسی می‌شود. این پنل هنوز endpoint مستقلی برای تنظیم حداقل نسخه، متن پیام آپدیت یا rollout درصدی ندارد.</p></div>
+ </section>
+
+ <section class="page" id="security">
+  <div class="grid two">
+   <div class="card"><h2>سلامت سرویس</h2><p class="desc">بررسی endpoint عمومی سلامت API</p><div class="stat-head" style="margin-top:18px"><span>وضعیت API</span><b id="healthStatus">در حال بررسی…</b></div><div class="stat-head" style="margin-top:12px"><span>نسخه API</span><b id="apiVersion">—</b></div><button class="btn" style="margin-top:17px" onclick="checkHealth()">بررسی مجدد</button></div>
+   <div class="card"><h2>اصول امنیتی</h2><ul class="desc" style="line-height:2.3;padding-right:18px"><li>کلید مدیر را در متغیر محیطی NEXA_ADMIN_KEY نگه دارید.</li><li>پنل را فقط پشت HTTPS و دسترسی محدود اجرا کنید.</li><li>برای کلید مدیر، مقدار طولانی و تصادفی انتخاب کنید.</li><li>فایل Firebase Service Account فقط روی سرور بماند.</li><li>از دیتابیس SQLite و فایل‌های پیکربندی نسخه پشتیبان رمزگذاری‌شده بگیرید.</li><li>برای انتشار عمومی، محدودیت نرخ، ثبت رویداد و چرخش کلید اضافه کنید.</li></ul></div>
+  </div>
+  <div class="card" style="margin-top:15px"><h2>محدودیت‌های فعلی پنل</h2><p class="desc">این نسخه رابط مدیریتی را با endpointهای موجود هماهنگ کرده است. مدیریت کاربران و نقش‌ها، تاریخچه رویدادها، گزارش خطا، بن‌کردن دستگاه، پرداخت، مصرف پهنای باند، ساخت کد تخفیف، A/B rollout، زمان‌بندی اعلان و مدیریت نودهای VPN هنوز در backend فعلی پیاده‌سازی نشده‌اند؛ به همین دلیل دکمه عملیاتی جعلی برای آن‌ها قرار داده نشده است.</p></div>
+ </section>
+</main></div>
+<div class="toast" id="toast"></div>
+<div class="modal" id="editModal"><div class="modal-box"><h2>ویرایش اشتراک</h2><p class="desc">عنوان و URL جدید را وارد کنید.</p><input type="hidden" id="editId"><label class="field" style="margin-top:14px">عنوان<input id="editLabel" maxlength="80"></label><label class="field" style="margin-top:12px">URL<input id="editUrl" type="url"></label><div class="modal-actions"><button class="btn primary" onclick="confirmEdit()">ذخیره تغییرات</button><button class="btn" onclick="closeEdit()">انصراف</button></div></div></div>
+<script>
+const $=id=>document.getElementById(id);let adminKey='',subs=[],editingId=null,refreshTimer=null;
+const API='/admin/api';
+function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function toast(msg,type='ok'){const t=$('toast');t.textContent=msg;t.className='toast show '+(type==='err'?'err':'ok');clearTimeout(toast.timer);toast.timer=setTimeout(()=>t.className='toast',3400)}
+async function request(path,opts={}){const r=await fetch(path,{...opts,headers:{...(opts.headers||{}),'X-Admin-Key':adminKey,'Content-Type':'application/json'}});let d={};try{d=await r.json()}catch{}if(!r.ok)throw Error(d.detail||`خطای سرور (${r.status})`);return d}
+async function login(){adminKey=$('adminKey').value.trim();if(!adminKey){$('loginMsg').textContent='کلید مدیر را وارد کنید.';return}try{await request(API+'/overview');$('loginWrap').style.display='none';$('shell').style.display='grid';await refreshAll();refreshTimer=setInterval(()=>refreshOverview().catch(()=>{}),45000)}catch(e){$('loginMsg').textContent=e.message;adminKey=''}}
+function logout(){clearInterval(refreshTimer);adminKey='';$('adminKey').value='';$('shell').style.display='none';$('loginWrap').style.display='grid'}
+function go(id,btn){document.querySelectorAll('.page').forEach(x=>x.classList.remove('show'));$(id).classList.add('show');document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===id));const names={dashboard:'نمای کلی سیستم',subscriptions:'مدیریت اشتراک‌ها',notifications:'مرکز پیام‌رسانی',settings:'تنظیمات برنامه',integrations:'اتصال‌ها و انتشار',security:'امنیت و سلامت'};$('pageTitle').textContent=names[id]||id}
+async function refreshAll(){try{await Promise.all([refreshOverview(),loadSubs(),loadSettings(),loadGithub(),checkHealth()]);$('lastRefresh').textContent='آخرین بروزرسانی: '+new Date().toLocaleTimeString('fa-IR')}catch(e){toast(e.message,'err')}}
+async function refreshOverview(){const d=await request(API+'/overview');$('totalSubs').textContent=d.total_subscriptions??0;$('activeSubs').textContent=d.active_subscriptions??0;$('inactiveSubs').textContent=d.inactive_subscriptions??0;$('installs').textContent=d.registered_installs??0;$('siteDownloads').textContent=d.website_downloads??0;$('ghDownloads').textContent=d.github_apk_downloads??'—';$('ghSmall').textContent=d.github_apk_downloads??'—';$('apiState').textContent='متصل';const max=Math.max(1,d.website_downloads||0,d.github_apk_downloads||0,d.total_subscriptions||0);$('siteBar').style.width=((d.website_downloads||0)/max*100)+'%';$('ghBar').style.width=((d.github_apk_downloads||0)/max*100)+'%';$('inactiveBar').style.width=(d.total_subscriptions?d.inactive_subscriptions/d.total_subscriptions*100:0)+'%';const a=d.installs_by_version||[];const total=a.reduce((n,x)=>n+(x.installs||0),0);$('versionRows').innerHTML=a.length?a.map(x=>`<tr><td dir="ltr">${esc(x.version_name||'نامشخص')}</td><td>${x.installs}</td><td>${total?Math.round(x.installs/total*100):0}%</td></tr>`).join(''):'<tr><td colspan="3" class="empty">هنوز نصب ثبت‌شده‌ای وجود ندارد.</td></tr>'}
+async function loadSubs(){subs=await request(API+'/subscriptions');renderSubs()}
+function renderSubs(){const q=($('subSearch').value||'').trim().toLowerCase();const a=subs.filter(x=>(x.label||'').toLowerCase().includes(q));$('subRows').innerHTML=a.length?a.map(x=>`<tr><td>${x.id}</td><td>${esc(x.label)}</td><td><span class="status ${x.enabled?'on':'off'}">${x.enabled?'فعال':'غیرفعال'}</span></td><td>${esc(x.created_at||'—')}</td><td><div class="actions"><button class="btn small" onclick="openEdit(${x.id})">ویرایش</button><button class="btn small ${x.enabled?'':'good'}" onclick="toggleSub(${x.id},${!x.enabled})">${x.enabled?'خاموش':'فعال'}</button><button class="btn small danger" onclick="deleteSub(${x.id})">حذف</button></div></td></tr>`).join(''):'<tr><td colspan="5" class="empty">موردی پیدا نشد.</td></tr>'}
+async function saveSub(){const label=$('subLabel').value.trim(),url=$('subUrl').value.trim();if(!label||!url){toast('عنوان و آدرس اشتراک را وارد کنید.','err');return}try{await request(API+'/subscriptions',{method:'POST',body:JSON.stringify({label,url,enabled:true})});$('subLabel').value='';$('subUrl').value='';await loadSubs();await refreshOverview();toast('اشتراک اضافه شد.')}catch(e){toast(e.message,'err')}}
+function openEdit(id){const x=subs.find(s=>s.id===id);if(!x)return;$('editId').value=id;$('editLabel').value=x.label;$('editUrl').value='';$('editModal').classList.add('show');}
+function closeEdit(){$('editModal').classList.remove('show')}
+async function confirmEdit(){const id=$('editId').value,label=$('editLabel').value.trim(),url=$('editUrl').value.trim();if(!label||!url){toast('عنوان و URL را کامل کنید.','err');return}try{await request(API+'/subscriptions/'+id,{method:'PUT',body:JSON.stringify({label,url,enabled:!!subs.find(x=>x.id==id)?.enabled})});closeEdit();await loadSubs();toast('اشتراک ویرایش شد.')}catch(e){toast(e.message,'err')}}
+async function toggleSub(id,enabled){try{await request(API+`/subscriptions/${id}?enabled=${enabled}`,{method:'PATCH'});await loadSubs();await refreshOverview();toast(enabled?'اشتراک فعال شد.':'اشتراک غیرفعال شد.')}catch(e){toast(e.message,'err')}}
+async function deleteSub(id){if(!confirm('این اشتراک برای همیشه حذف شود؟'))return;try{await request(API+'/subscriptions/'+id,{method:'DELETE'});await loadSubs();await refreshOverview();toast('اشتراک حذف شد.')}catch(e){toast(e.message,'err')}}
+async function loadSettings(){const d=await request(API+'/settings');['auto_select','auto_reconnect','maintenance_mode'].forEach(k=>$(k).checked=!!d[k]);['dns_mode','health_check_interval','max_retries','support_url'].forEach(k=>$(k).value=d[k]??'')}
+async function saveSettings(){const d={auto_select:$('auto_select').checked,auto_reconnect:$('auto_reconnect').checked,maintenance_mode:$('maintenance_mode').checked,dns_mode:$('dns_mode').value,health_check_interval:Number($('health_check_interval').value),max_retries:Number($('max_retries').value),support_url:$('support_url').value.trim()};if(d.health_check_interval<15||d.health_check_interval>3600||!Number.isInteger(d.health_check_interval)){toast('فاصله بررسی باید بین ۱۵ تا ۳۶۰۰ ثانیه باشد.','err');return}if(d.max_retries<0||d.max_retries>20||!Number.isInteger(d.max_retries)){toast('حداکثر تلاش باید بین ۰ تا ۲۰ باشد.','err');return}try{await request(API+'/settings',{method:'PUT',body:JSON.stringify(d)});toast('تنظیمات ذخیره شد.')}catch(e){toast(e.message,'err')}}
+async function sendNotice(){const title=$('noticeTitle').value.trim(),body=$('noticeBody').value.trim();if(!title||!body){toast('عنوان و متن اعلان را وارد کنید.','err');return}if(!confirm('اعلان برای همه اعضای Topic nexa_all_users ارسال شود؟'))return;try{const d=await request(API+'/notifications',{method:'POST',body:JSON.stringify({title,body,topic:'nexa_all_users'})});$('noticeTitle').value='';$('noticeBody').value='';toast('اعلان ارسال شد. شناسه: '+(d.message_id||'OK'))}catch(e){toast(e.message,'err')}}
+async function loadGithub(){try{const r=await fetch('https://api.github.com/repos/h73128149-cpu/nexa-vpn/releases/latest',{headers:{Accept:'application/vnd.github+json'}});if(!r.ok)throw Error();const d=await r.json();$('ghVersion').textContent=d.tag_name||'—';$('ghDate').textContent=d.published_at?new Date(d.published_at).toLocaleDateString('fa-IR'):'—';const apk=(d.assets||[]).find(x=>/\.apk$/i.test(x.name));$('ghAsset').textContent=apk?`${apk.name} · ${(apk.size/1048576).toFixed(1)} MB`:'APK پیوست نشده'}catch{$('ghVersion').textContent='Release در دسترس نیست';$('ghDate').textContent='—';$('ghAsset').textContent='—'}}
+async function checkHealth(){try{const r=await fetch('/health');if(!r.ok)throw Error();const d=await r.json();$('healthStatus').innerHTML='<span class="status on">ONLINE</span>';$('apiVersion').textContent=d.version||'—';$('apiState').textContent='متصل'}catch{$('healthStatus').innerHTML='<span class="status off">OFFLINE</span>';$('apiVersion').textContent='—';$('apiState').textContent='نامشخص'}}
+$('adminKey').addEventListener('keydown',e=>{if(e.key==='Enter')login()});$('clock').textContent=new Date().toLocaleDateString('fa-IR',{weekday:'short',month:'short',day:'numeric'});
+</script>
+</body></html>
